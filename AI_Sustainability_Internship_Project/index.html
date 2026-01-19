@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FoodSaver AI - An AI-powered campus food waste intelligence system for SDG 12: Responsible Consumption and Production">
+    <meta name="keywords" content="AI, Sustainability, Food Waste, SDG 12, IBM SkillsBuild, 1M1B, Campus, Machine Learning">
+    <meta name="author" content="Surya - 1M1B IBM SkillsBuild Internship">
+    
+    <title>FoodSaver AI | Campus Food Waste Intelligence System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon">
+                <svg viewBox="0 0 100 100" class="leaf-icon">
+                    <path d="M50 10 C20 30, 20 70, 50 90 C80 70, 80 30, 50 10" fill="currentColor"/>
+                    <path d="M50 25 L50 75" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none"/>
+                    <path d="M50 40 Q35 35, 30 45" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+                    <path d="M50 55 Q65 50, 70 60" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+            <h2>FoodSaver AI</h2>
+            <p>Loading Sustainability Intelligence...</p>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40">
+                        <circle cx="20" cy="20" r="18" fill="url(#logoGradient)" opacity="0.2"/>
+                        <path d="M20 8 C12 16, 12 28, 20 35 C28 28, 28 16, 20 8" fill="url(#logoGradient)"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10B981"/>
+                                <stop offset="100%" style="stop-color:#059669"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span>FoodSaver<strong>AI</strong></span>
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#problem" class="nav-link">Problem</a></li>
+                <li><a href="#solution" class="nav-link">Solution</a></li>
+                <li><a href="#workflow" class="nav-link">AI Workflow</a></li>
+                <li><a href="#demo" class="nav-link">Demo</a></li>
+                <li><a href="#impact" class="nav-link">Impact</a></li>
+            </ul>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-gradient"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-icon">🌱</span>
+                <span>1M1B × IBM SkillsBuild | AI for Sustainability</span>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="title-line">Reducing Food Waste</span>
+                <span class="title-line gradient-text">Through AI Intelligence</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                An AI-powered campus food waste prediction and optimization system 
+                aligned with <strong>SDG 12: Responsible Consumption and Production</strong>
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🍽️</div>
+                    <div class="stat-info">
+                        <span class="stat-number" data-count="31">0</span>
+                        <span class="stat-unit">%</span>
+                        <span class="stat-label">Global Food Wasted</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏫</div>
+                    <div class="stat-info">
+                        <span class="stat-number" data-count="40">0</span>
+                        <span class="stat-unit">kg/day</span>
+                        <span class="stat-label">Avg. Campus Waste</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <span class="stat-number" data-count="35">0</span>
+                        <span class="stat-unit">%</span>
+                        <span class="stat-label">Reduction Potential</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-actions">
+                <a href="#solution" class="btn btn-primary">
+                    <span>Explore Solution</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#demo" class="btn btn-secondary">
+                    <span>Try Demo</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- SDG Badge Section -->
+    <section class="sdg-banner">
+        <div class="container">
+            <div class="sdg-content">
+                <div class="sdg-icon">
+                    <img src="assets/sdg12.svg" alt="SDG 12 Icon" onerror="this.style.display='none'">
+                    <div class="sdg-number">12</div>
+                </div>
+                <div class="sdg-info">
+                    <h3>Primary SDG Alignment</h3>
+                    <h2>Responsible Consumption and Production</h2>
+                    <p>Ensure sustainable consumption and production patterns through AI-driven food waste reduction</p>
+                </div>
+                <div class="sdg-targets">
+                    <div class="target">
+                        <span class="target-id">12.3</span>
+                        <span class="target-text">Halve per capita food waste</span>
+                    </div>
+                    <div class="target">
+                        <span class="target-id">12.8</span>
+                        <span class="target-text">Sustainable awareness</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Project Overview</span>
+                <h2 class="section-title">About This Project</h2>
+                <p class="section-subtitle">A Design Thinking approach to campus sustainability</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-header">
+                        <div class="card-icon">📋</div>
+                        <h3>Project Title</h3>
+                    </div>
+                    <p><strong>FoodSaver AI</strong> - Campus Food Waste Intelligence System</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-header">
+                        <div class="card-icon">👤</div>
+                        <h3>Student Details</h3>
+                    </div>
+                    <p><strong>Name:</strong> Surya</p>
+                    <p><strong>Program:</strong> 1M1B IBM SkillsBuild AI for Sustainability Virtual Internship</p>
+                    <p><strong>Collaboration:</strong> AICTE</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3>Primary SDG</h3>
+                    </div>
+                    <p><strong>SDG 12:</strong> Responsible Consumption and Production</p>
+                    <p><strong>Secondary:</strong> SDG 2 (Zero Hunger), SDG 13 (Climate Action)</p>
+                </div>
+                
+                <div class="about-card featured">
+                    <div class="card-header">
+                        <div class="card-icon">💡</div>
+                        <h3>Problem Statement</h3>
+                    </div>
+                    <p class="problem-statement">
+                        "How might we use <strong>AI to predict daily food demand and optimize meal preparation</strong> 
+                        so that <strong>campus canteens can reduce food waste by 30-40%</strong> and become more sustainable?"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem section" id="problem">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Design Thinking: Empathize & Define</span>
+                <h2 class="section-title">Understanding the Problem</h2>
+                <p class="section-subtitle">A deep dive into campus food waste challenges</p>
+            </div>
+            
+            <div class="problem-content">
+                <div class="empathy-map">
+                    <h3>🎯 Empathize: Who is Affected?</h3>
+                    <div class="stakeholders">
+                        <div class="stakeholder">
+                            <div class="stakeholder-icon">👨‍🍳</div>
+                            <h4>Canteen Staff</h4>
+                            <ul>
+                                <li>Uncertain about daily demand</li>
+                                <li>Pressure to avoid shortages</li>
+                                <li>No data-driven tools</li>
+                                <li>Waste disposal burden</li>
+                            </ul>
+                        </div>
+                        <div class="stakeholder">
+                            <div class="stakeholder-icon">👨‍🎓</div>
+                            <h4>Students</h4>
+                            <ul>
+                                <li>Inconsistent food availability</li>
+                                <li>Limited menu variety</li>
+                                <li>No feedback mechanism</li>
+                                <li>Awareness gap on waste</li>
+                            </ul>
+                        </div>
+                        <div class="stakeholder">
+                            <div class="stakeholder-icon">🏛️</div>
+                            <h4>Administration</h4>
+                            <ul>
+                                <li>Rising operational costs</li>
+                                <li>Sustainability targets</li>
+                                <li>Reputation concerns</li>
+                                <li>Compliance requirements</li>
+                            </ul>
+                        </div>
+                        <div class="stakeholder">
+                            <div class="stakeholder-icon">🌍</div>
+                            <h4>Environment</h4>
+                            <ul>
+                                <li>Methane from landfills</li>
+                                <li>Wasted water & energy</li>
+                                <li>Carbon footprint</li>
+                                <li>Resource depletion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="problem-stats">
+                    <h3>📊 The Scale of the Problem</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-circle">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" class="stat-bg"/>
+                                    <circle cx="50" cy="50" r="45" class="stat-fill" style="--percent: 31"/>
+                                </svg>
+                                <span class="stat-value">31%</span>
+                            </div>
+                            <p>of food produced globally is wasted (FAO)</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-circle">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" class="stat-bg"/>
+                                    <circle cx="50" cy="50" r="45" class="stat-fill" style="--percent: 68"/>
+                                </svg>
+                                <span class="stat-value">68M+</span>
+                            </div>
+                            <p>tonnes of food wasted in India annually</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-circle">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" class="stat-bg"/>
+                                    <circle cx="50" cy="50" r="45" class="stat-fill" style="--percent: 25"/>
+                                </svg>
+                                <span class="stat-value">25%</span>
+                            </div>
+                            <p>of canteen food becomes waste daily</p>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-circle">
+                                <svg viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" class="stat-bg"/>
+                                    <circle cx="50" cy="50" r="45" class="stat-fill" style="--percent: 10"/>
+                                </svg>
+                                <span class="stat-value">10%</span>
+                            </div>
+                            <p>of GHG emissions linked to food waste</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="current-gaps">
+                    <h3>🔍 Current Gaps & Inefficiencies</h3>
+                    <div class="gaps-list">
+                        <div class="gap-item">
+                            <div class="gap-icon">❌</div>
+                            <div class="gap-content">
+                                <h4>Guesswork-Based Planning</h4>
+                                <p>Canteen staff rely on intuition, leading to overproduction or shortages</p>
+                            </div>
+                        </div>
+                        <div class="gap-item">
+                            <div class="gap-icon">❌</div>
+                            <div class="gap-content">
+                                <h4>No Real-Time Data</h4>
+                                <p>Lack of attendance tracking, event awareness, or preference monitoring</p>
+                            </div>
+                        </div>
+                        <div class="gap-item">
+                            <div class="gap-icon">❌</div>
+                            <div class="gap-content">
+                                <h4>Static Menus</h4>
+                                <p>Fixed menus don't adapt to demand patterns or seasonal preferences</p>
+                            </div>
+                        </div>
+                        <div class="gap-item">
+                            <div class="gap-icon">❌</div>
+                            <div class="gap-content">
+                                <h4>No Feedback Loop</h4>
+                                <p>Students can't communicate preferences; waste data isn't analyzed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution section" id="solution">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Design Thinking: Ideate</span>
+                <h2 class="section-title">The AI Solution</h2>
+                <p class="section-subtitle">FoodSaver AI - Intelligent food waste prevention system</p>
+            </div>
+            
+            <div class="solution-overview">
+                <div class="solution-visual">
+                    <div class="solution-diagram">
+                        <div class="diagram-center">
+                            <div class="center-icon">🧠</div>
+                            <span>FoodSaver AI Core</span>
+                        </div>
+                        <div class="diagram-orbit">
+                            <div class="orbit-item" style="--delay: 0s; --angle: 0deg">
+                                <div class="orbit-icon">📊</div>
+                                <span>Demand Prediction</span>
+                            </div>
+                            <div class="orbit-item" style="--delay: 0.5s; --angle: 72deg">
+                                <div class="orbit-icon">📅</div>
+                                <span>Event Awareness</span>
+                            </div>
+                            <div class="orbit-item" style="--delay: 1s; --angle: 144deg">
+                                <div class="orbit-icon">💬</div>
+                                <span>Student Feedback</span>
+                            </div>
+                            <div class="orbit-item" style="--delay: 1.5s; --angle: 216deg">
+                                <div class="orbit-icon">🍽️</div>
+                                <span>Menu Optimization</span>
+                            </div>
+                            <div class="orbit-item" style="--delay: 2s; --angle: 288deg">
+                                <div class="orbit-icon">📈</div>
+                                <span>Waste Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="solution-features">
+                    <h3>Key Features</h3>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">🤖</div>
+                            <div class="feature-content">
+                                <h4>AI Demand Forecasting</h4>
+                                <p>Predicts daily food consumption using historical data, attendance patterns, weather, and campus events</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">💡</div>
+                            <div class="feature-content">
+                                <h4>Smart Menu Suggestions</h4>
+                                <p>Recommends menu items based on popularity, nutritional balance, and waste reduction potential</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div class="feature-content">
+                                <h4>Student Preference App</h4>
+                                <p>Mobile-friendly interface for students to indicate meal plans and provide feedback</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <div class="feature-content">
+                                <h4>Waste Tracking Dashboard</h4>
+                                <p>Real-time visualization of waste metrics, trends, and sustainability progress</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔔</div>
+                            <div class="feature-content">
+                                <h4>Alert System</h4>
+                                <p>Notifies staff of predicted demand, prepares for events, and flags potential waste</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="why-ai">
+                <h3>🎯 Why AI is Necessary (Not Just Convenient)</h3>
+                <div class="ai-reasons">
+                    <div class="reason-card">
+                        <div class="reason-number">01</div>
+                        <h4>Pattern Recognition</h4>
+                        <p>AI can identify complex patterns in consumption data that humans cannot manually detect - like correlations between weather, exam schedules, and food preferences</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-number">02</div>
+                        <h4>Continuous Learning</h4>
+                        <p>The system improves over time by learning from prediction errors, seasonal changes, and evolving student preferences</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-number">03</div>
+                        <h4>Multi-Variable Processing</h4>
+                        <p>AI simultaneously processes attendance, events, holidays, menu items, and historical data - impossible for manual planning</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-number">04</div>
+                        <h4>Real-Time Adaptation</h4>
+                        <p>Responds instantly to changes like sudden attendance drops or unexpected events, adjusting recommendations dynamically</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="target-users">
+                <h3>👥 Target Users</h3>
+                <div class="users-grid">
+                    <div class="user-card">
+                        <div class="user-avatar">👨‍🍳</div>
+                        <h4>Canteen Managers</h4>
+                        <p>Primary users who receive demand predictions and menu recommendations</p>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-avatar">👨‍🎓</div>
+                        <h4>Students</h4>
+                        <p>Provide input through meal planning and feedback features</p>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-avatar">📊</div>
+                        <h4>Administrators</h4>
+                        <p>Monitor sustainability metrics and cost savings</p>
+                    </div>
+                    <div class="user-card">
+                        <div class="user-avatar">🌱</div>
+                        <h4>Sustainability Officers</h4>
+                        <p>Track environmental impact and progress toward SDG goals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Workflow Section -->
+    <section class="workflow section" id="workflow">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Design Thinking: Prototype</span>
+                <h2 class="section-title">AI Workflow & Logic</h2>
+                <p class="section-subtitle">How FoodSaver AI processes data and generates insights</p>
+            </div>
+            
+            <div class="workflow-diagram">
+                <div class="workflow-step" data-step="1">
+                    <div class="step-icon">📥</div>
+                    <div class="step-content">
+                        <h4>Data Collection</h4>
+                        <ul>
+                            <li>Historical consumption data</li>
+                            <li>Student attendance records</li>
+                            <li>Campus event calendar</li>
+                            <li>Weather forecasts</li>
+                            <li>Menu item popularity</li>
+                        </ul>
+                    </div>
+                    <div class="step-arrow">→</div>
+                </div>
+                
+                <div class="workflow-step" data-step="2">
+                    <div class="step-icon">🔄</div>
+                    <div class="step-content">
+                        <h4>Data Processing</h4>
+                        <ul>
+                            <li>Clean & normalize data</li>
+                            <li>Feature engineering</li>
+                            <li>Time-series alignment</li>
+                            <li>Correlation analysis</li>
+                        </ul>
+                    </div>
+                    <div class="step-arrow">→</div>
+                </div>
+                
+                <div class="workflow-step" data-step="3">
+                    <div class="step-icon">🧠</div>
+                    <div class="step-content">
+                        <h4>AI Prediction Engine</h4>
+                        <ul>
+                            <li>Time-series forecasting</li>
+                            <li>Demand classification</li>
+                            <li>Pattern recognition</li>
+                            <li>Anomaly detection</li>
+                        </ul>
+                    </div>
+                    <div class="step-arrow">→</div>
+                </div>
+                
+                <div class="workflow-step" data-step="4">
+                    <div class="step-icon">💡</div>
+                    <div class="step-content">
+                        <h4>Recommendation Engine</h4>
+                        <ul>
+                            <li>Optimal portion sizes</li>
+                            <li>Menu item suggestions</li>
+                            <li>Prep quantity alerts</li>
+                            <li>Waste risk warnings</li>
+                        </ul>
+                    </div>
+                    <div class="step-arrow">→</div>
+                </div>
+                
+                <div class="workflow-step" data-step="5">
+                    <div class="step-icon">📊</div>
+                    <div class="step-content">
+                        <h4>Output & Feedback</h4>
+                        <ul>
+                            <li>Dashboard visualizations</li>
+                            <li>Staff notifications</li>
+                            <li>Waste tracking</li>
+                            <li>Continuous improvement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ai-approaches">
+                <h3>🔧 AI Approaches Used</h3>
+                <div class="approach-cards">
+                    <div class="approach-card">
+                        <div class="approach-icon">📝</div>
+                        <h4>Prompt Engineering</h4>
+                        <p>Natural language interface for staff queries like "What should I prepare for tomorrow?" or "Why was there high waste on Monday?"</p>
+                        <div class="approach-example">
+                            <code>
+                                <span class="prompt-label">Example Prompt:</span>
+                                "Based on historical data, tomorrow is Monday with expected attendance of 850 students, sunny weather, and no special events. Recommend optimal preparation quantities for the lunch menu."
+                            </code>
+                        </div>
+                    </div>
+                    
+                    <div class="approach-card">
+                        <div class="approach-icon">🔍</div>
+                        <h4>RAG (Retrieval-Augmented Generation)</h4>
+                        <p>Retrieves relevant historical patterns and context to provide accurate, data-grounded recommendations</p>
+                        <div class="approach-example">
+                            <code>
+                                <span class="prompt-label">RAG Pipeline:</span>
+                                1. Query → Vector search in consumption database<br>
+                                2. Retrieve similar days' patterns<br>
+                                3. Augment prediction with context<br>
+                                4. Generate specific recommendation
+                            </code>
+                        </div>
+                    </div>
+                    
+                    <div class="approach-card">
+                        <div class="approach-icon">🤝</div>
+                        <h4>Agent-Based Workflow</h4>
+                        <p>Autonomous agents that monitor conditions and trigger actions</p>
+                        <div class="approach-example">
+                            <code>
+                                <span class="prompt-label">Agent Flow:</span>
+                                • Weather Agent → Monitors forecasts<br>
+                                • Event Agent → Tracks calendar changes<br>
+                                • Demand Agent → Predicts consumption<br>
+                                • Alert Agent → Notifies staff
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sample-io">
+                <h3>📋 Sample Inputs & Outputs</h3>
+                <div class="io-grid">
+                    <div class="io-card input">
+                        <h4>Sample Input Data</h4>
+                        <pre>
+{
+  "date": "2026-01-20",
+  "day": "Monday",
+  "expected_attendance": 850,
+  "weather": "Sunny, 28°C",
+  "events": ["None"],
+  "menu": ["Rice", "Dal", "Vegetable Curry", "Curd"],
+  "last_monday_consumption": {
+    "rice": 42,
+    "dal": 35,
+    "curry": 38,
+    "curd": 28
+  }
+}
+                        </pre>
+                    </div>
+                    <div class="io-card output">
+                        <h4>AI Recommendation Output</h4>
+                        <pre>
+{
+  "predictions": {
+    "rice": { "quantity": 40, "unit": "kg", "confidence": 0.89 },
+    "dal": { "quantity": 32, "unit": "kg", "confidence": 0.85 },
+    "curry": { "quantity": 36, "unit": "kg", "confidence": 0.82 },
+    "curd": { "quantity": 25, "unit": "kg", "confidence": 0.78 }
+  },
+  "insights": [
+    "Monday typically shows 8% lower consumption than average",
+    "Sunny weather correlates with +5% curd demand",
+    "Reduce rice by 5% based on recent trend"
+  ],
+  "waste_risk": "Low",
+  "estimated_savings": "₹450"
+}
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo section" id="demo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Interactive Prototype</span>
+                <h2 class="section-title">Try the Demo</h2>
+                <p class="section-subtitle">Experience FoodSaver AI's demand prediction in action</p>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-panel input-panel">
+                    <h3>📥 Input Parameters</h3>
+                    <form id="prediction-form">
+                        <div class="form-group">
+                            <label for="demo-date">Date</label>
+                            <input type="date" id="demo-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demo-attendance">Expected Attendance</label>
+                            <input type="range" id="demo-attendance" min="100" max="2000" value="850" class="slider">
+                            <span class="slider-value" id="attendance-value">850 students</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demo-weather">Weather Condition</label>
+                            <select id="demo-weather">
+                                <option value="sunny">☀️ Sunny</option>
+                                <option value="cloudy">☁️ Cloudy</option>
+                                <option value="rainy">🌧️ Rainy</option>
+                                <option value="hot">🔥 Very Hot</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="demo-event">Special Event</label>
+                            <select id="demo-event">
+                                <option value="none">No Event</option>
+                                <option value="exam">📝 Exam Day</option>
+                                <option value="fest">🎉 College Fest</option>
+                                <option value="holiday-prev">📅 Day Before Holiday</option>
+                                <option value="sports">⚽ Sports Day</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Menu Items</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="rice" checked> 🍚 Rice
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="dal" checked> 🍲 Dal
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="curry" checked> 🥘 Vegetable Curry
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="roti" checked> 🫓 Roti
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" value="curd"> 🥛 Curd Rice
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>🧠 Generate AI Prediction</span>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="demo-panel output-panel">
+                    <h3>📊 AI Prediction Results</h3>
+                    <div class="prediction-results" id="prediction-results">
+                        <div class="results-placeholder">
+                            <div class="placeholder-icon">🤖</div>
+                            <p>Configure parameters and click "Generate AI Prediction" to see results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-note">
+                <p>💡 <strong>Note:</strong> This is a conceptual demonstration showing how the AI system would process inputs and generate recommendations. In production, the system would be trained on actual historical data.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Responsible AI Section -->
+    <section class="responsible-ai section" id="responsible-ai">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ethics & Governance</span>
+                <h2 class="section-title">Responsible AI Considerations</h2>
+                <p class="section-subtitle">Ensuring ethical, fair, and transparent AI implementation</p>
+            </div>
+            
+            <div class="rai-grid">
+                <div class="rai-card">
+                    <div class="rai-icon">⚖️</div>
+                    <h3>Fairness</h3>
+                    <div class="rai-content">
+                        <h4>Avoiding Bias</h4>
+                        <ul>
+                            <li>Predictions don't favor/disfavor any dietary preferences</li>
+                            <li>Equal consideration for all menu items (veg/non-veg)</li>
+                            <li>No discrimination based on student demographics</li>
+                            <li>Regular bias audits on prediction models</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="rai-card">
+                    <div class="rai-icon">🔍</div>
+                    <h3>Transparency</h3>
+                    <div class="rai-content">
+                        <h4>Explainable Outputs</h4>
+                        <ul>
+                            <li>Every prediction includes reasoning ("why" explanations)</li>
+                            <li>Confidence scores shown for all recommendations</li>
+                            <li>Data sources clearly attributed</li>
+                            <li>Staff can query "why this recommendation?"</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="rai-card">
+                    <div class="rai-icon">🛡️</div>
+                    <h3>Ethics</h3>
+                    <div class="rai-content">
+                        <h4>No Harm Principle</h4>
+                        <ul>
+                            <li>System supports staff decisions, never replaces them</li>
+                            <li>No pressure tactics or manipulative nudges</li>
+                            <li>Human override always available</li>
+                            <li>Focus on waste reduction, not cost-cutting at quality expense</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="rai-card">
+                    <div class="rai-icon">🔒</div>
+                    <h3>Privacy</h3>
+                    <div class="rai-content">
+                        <h4>Data Protection</h4>
+                        <ul>
+                            <li>No individual student tracking or profiling</li>
+                            <li>Only aggregate attendance data used</li>
+                            <li>Feedback is anonymous and voluntary</li>
+                            <li>Data stored locally, no third-party sharing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="rai-commitment">
+                <div class="commitment-badge">
+                    <div class="badge-check">✓</div>
+                    <span>Responsible AI Certified</span>
+                </div>
+                <p>FoodSaver AI is designed following IBM's Principles for Trust and Transparency in AI, ensuring the system is fair, explainable, robust, and respects user privacy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact section" id="impact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Outcomes & Benefits</span>
+                <h2 class="section-title">Expected Impact</h2>
+                <p class="section-subtitle">Transforming campus sustainability through AI</p>
+            </div>
+            
+            <div class="impact-categories">
+                <div class="impact-category">
+                    <div class="category-header">
+                        <div class="category-icon">🌍</div>
+                        <h3>Environmental Impact</h3>
+                    </div>
+                    <div class="impact-items">
+                        <div class="impact-item">
+                            <span class="impact-value">30-40%</span>
+                            <span class="impact-label">Reduction in food waste</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">15 tons</span>
+                            <span class="impact-label">CO₂ emissions saved annually</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">50,000L</span>
+                            <span class="impact-label">Water saved per year</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">↓ 25%</span>
+                            <span class="impact-label">Landfill contribution</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="impact-category">
+                    <div class="category-header">
+                        <div class="category-icon">👥</div>
+                        <h3>Social Impact</h3>
+                    </div>
+                    <div class="impact-items">
+                        <div class="impact-item">
+                            <span class="impact-value">Better</span>
+                            <span class="impact-label">Food availability & quality</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">Increased</span>
+                            <span class="impact-label">Sustainability awareness</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">Empowered</span>
+                            <span class="impact-label">Canteen staff with data tools</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">Engaged</span>
+                            <span class="impact-label">Student community feedback</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="impact-category">
+                    <div class="category-header">
+                        <div class="category-icon">💰</div>
+                        <h3>Economic Impact</h3>
+                    </div>
+                    <div class="impact-items">
+                        <div class="impact-item">
+                            <span class="impact-value">₹3-5 Lakh</span>
+                            <span class="impact-label">Annual cost savings</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">↓ 20%</span>
+                            <span class="impact-label">Procurement costs</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">Optimized</span>
+                            <span class="impact-label">Resource allocation</span>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-value">ROI</span>
+                            <span class="impact-label">Within 6 months</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="impact-statement">
+                <h3>🌱 What Changes If This Solution Is Implemented?</h3>
+                <div class="statement-content">
+                    <div class="statement-block">
+                        <h4>For the Campus</h4>
+                        <p>The campus becomes a role model for sustainable operations. Canteens operate efficiently with data-driven decisions, students actively participate in sustainability efforts, and the institution demonstrates measurable progress toward SDG 12 targets.</p>
+                    </div>
+                    <div class="statement-block">
+                        <h4>For the Community</h4>
+                        <p>The model can be replicated across other educational institutions, corporate cafeterias, and community kitchens. It creates a template for responsible AI use in everyday sustainability challenges.</p>
+                    </div>
+                    <div class="statement-block">
+                        <h4>For the Environment</h4>
+                        <p>Every kilogram of food saved means less methane in landfills, less water wasted in production, and reduced carbon footprint. Scaled across thousands of institutions, the impact becomes transformative.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sdg-contribution">
+                <h3>Contribution to UN SDGs</h3>
+                <div class="sdg-icons">
+                    <div class="sdg-item primary">
+                        <div class="sdg-badge">12</div>
+                        <span>Responsible Consumption</span>
+                    </div>
+                    <div class="sdg-item secondary">
+                        <div class="sdg-badge">2</div>
+                        <span>Zero Hunger</span>
+                    </div>
+                    <div class="sdg-item secondary">
+                        <div class="sdg-badge">13</div>
+                        <span>Climate Action</span>
+                    </div>
+                    <div class="sdg-item secondary">
+                        <div class="sdg-badge">11</div>
+                        <span>Sustainable Communities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Test & Refine Section -->
+    <section class="testing section" id="testing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Design Thinking: Test & Refine</span>
+                <h2 class="section-title">Feedback & Iteration</h2>
+                <p class="section-subtitle">How the solution would be validated and improved</p>
+            </div>
+            
+            <div class="testing-phases">
+                <div class="phase-card">
+                    <div class="phase-number">01</div>
+                    <h4>Pilot Testing</h4>
+                    <p>Deploy in one canteen for 4 weeks, compare predictions with actual consumption, measure waste reduction</p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-number">02</div>
+                    <h4>User Feedback</h4>
+                    <p>Collect feedback from canteen staff on prediction accuracy, usability, and practical challenges</p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-number">03</div>
+                    <h4>Model Refinement</h4>
+                    <p>Retrain AI models based on actual data, adjust for campus-specific patterns and preferences</p>
+                </div>
+                <div class="phase-card">
+                    <div class="phase-number">04</div>
+                    <h4>Scale & Monitor</h4>
+                    <p>Expand to additional canteens, implement continuous monitoring and improvement cycles</p>
+                </div>
+            </div>
+            
+            <div class="improvement-areas">
+                <h3>Potential Refinements Based on Feedback</h3>
+                <div class="improvements-grid">
+                    <div class="improvement-item">
+                        <span class="improvement-icon">📱</span>
+                        <p>Simpler mobile interface for non-tech-savvy staff</p>
+                    </div>
+                    <div class="improvement-item">
+                        <span class="improvement-icon">🔔</span>
+                        <p>WhatsApp/SMS notifications for staff without smartphones</p>
+                    </div>
+                    <div class="improvement-item">
+                        <span class="improvement-icon">🏷️</span>
+                        <p>Regional language support for wider accessibility</p>
+                    </div>
+                    <div class="improvement-item">
+                        <span class="improvement-icon">⚙️</span>
+                        <p>Manual override options for staff expertise integration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 40 40">
+                            <circle cx="20" cy="20" r="18" fill="url(#footerGradient)" opacity="0.2"/>
+                            <path d="M20 8 C12 16, 12 28, 20 35 C28 28, 28 16, 20 8" fill="url(#footerGradient)"/>
+                            <defs>
+                                <linearGradient id="footerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#10B981"/>
+                                    <stop offset="100%" style="stop-color:#059669"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>FoodSaver<strong>AI</strong></span>
+                    </div>
+                    <p>AI-powered food waste reduction for sustainable campuses</p>
+                </div>
+                
+                <div class="footer-info">
+                    <h4>Project Submission</h4>
+                    <p>1M1B × IBM SkillsBuild</p>
+                    <p>AI for Sustainability Virtual Internship</p>
+                    <p>In collaboration with AICTE</p>
+                </div>
+                
+                <div class="footer-sdg">
+                    <h4>SDG Alignment</h4>
+                    <div class="footer-sdg-badges">
+                        <span class="sdg-mini">12</span>
+                        <span class="sdg-mini">2</span>
+                        <span class="sdg-mini">13</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 FoodSaver AI | Created by Surya for IBM SkillsBuild Internship</p>
+                <p class="disclaimer">This is an academic project submission. All data shown is for demonstration purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

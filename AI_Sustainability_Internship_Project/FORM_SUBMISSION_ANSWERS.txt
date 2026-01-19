@@ -1,0 +1,102 @@
+================================================================================
+1M1B x IBM SKILLSBUILD AI FOR SUSTAINABILITY VIRTUAL INTERNSHIP
+PROJECT SUBMISSION FORM - ANSWERS
+================================================================================
+
+Student Name: Surya
+Date: January 2026
+
+================================================================================
+QUESTION 1: Title of the Project
+================================================================================
+
+FoodSaver AI – Campus Food Waste Prediction and Reduction System
+
+
+================================================================================
+QUESTION 2: SDGs Aligned with the project (Check all that apply)
+================================================================================
+
+Select these options:
+[✓] SDG 2: Zero Hunger
+[✓] SDG 12: Responsible Consumption and Production (PRIMARY)
+[✓] SDG 13: Climate Action
+
+
+================================================================================
+QUESTION 3: Technologies Used (RAG, Agentic AI, Granite etc)
+================================================================================
+
+Prompt Engineering, Retrieval-Augmented Generation (RAG), Agentic AI workflows, IBM Granite foundation models
+
+
+================================================================================
+QUESTION 4: Briefly describe the problem statement (75-150 words)
+================================================================================
+
+How might we use AI to predict daily food demand in campus canteens so that meal preparation becomes more efficient and sustainable?
+
+Campus canteens typically prepare food based on rough estimates and past experience, leading to 25-35% of prepared food being wasted daily. This problem affects canteen staff who bear the burden of waste disposal, students who face inconsistent food availability, and the environment through methane emissions from food decomposing in landfills.
+
+In India, institutional food waste contributes significantly to the 68 million tonnes wasted annually. The core issue is the lack of data-driven tools. Kitchens either overprepare, causing waste, or underprepare, causing shortages. There is no mechanism to learn from past patterns or adapt to changing conditions like weather, campus events, or attendance fluctuations. This leads to financial losses and unnecessary environmental harm.
+
+
+================================================================================
+QUESTION 5: Describe your solution including AI elements used
+================================================================================
+
+FoodSaver AI is a decision-support system that helps canteen managers prepare optimal food quantities by predicting daily demand based on multiple factors.
+
+The system workflow includes:
+1. Data Collection: The system gathers expected attendance, weather forecasts, campus events, and historical consumption data.
+2. AI Processing: Using Retrieval-Augmented Generation (RAG), the system retrieves similar past scenarios from a knowledge base and generates contextual predictions. Agentic AI components autonomously monitor weather and calendar changes.
+3. Recommendation Generation: Using IBM Granite models with prompt engineering, the AI produces specific quantity recommendations for each menu item with confidence scores and reasoning.
+4. Continuous Learning: Actual consumption data is recorded to improve future predictions.
+
+AI is essential because humans cannot manually analyze relationships between weather, attendance, events, and preferences simultaneously. Staff can ask natural language questions like "What should I prepare for tomorrow?" and receive data-grounded responses. The system augments human decision-making rather than replacing it.
+
+
+================================================================================
+QUESTION 6: Who are the target users of your solution?
+================================================================================
+
+Primary Users:
+- Canteen managers and kitchen staff who receive daily food preparation recommendations
+- Food service supervisors who monitor waste reduction metrics
+
+Secondary Users:
+- Campus administrators who track sustainability progress and operational cost savings
+- Students who provide anonymous feedback on food preferences through the platform
+- Sustainability officers who use the data for SDG reporting and institutional sustainability initiatives
+
+
+================================================================================
+QUESTION 7: What is the anticipated or actual impact of your project?
+================================================================================
+
+Environmental Impact:
+The solution aims to reduce campus food waste by 30-40%. This prevents organic waste from reaching landfills where it produces methane, a greenhouse gas 25 times more potent than CO2. For a mid-sized campus, this could prevent approximately 15 tonnes of CO2-equivalent emissions annually and save around 50,000 liters of water used in food production.
+
+Social Impact:
+Canteen staff gain data-driven tools that reduce guesswork and daily stress. Students experience more consistent food availability and quality. The system creates awareness about food waste among the campus community, encouraging responsible consumption habits.
+
+Economic Impact:
+Institutions can expect annual savings of Rs. 3-5 lakhs per canteen through reduced food procurement and waste disposal costs.
+
+Scalability:
+The solution framework can be replicated across educational institutions, corporate cafeterias, and community kitchens with minimal infrastructure requirements. Students exposed to such sustainability initiatives carry these values into their professional lives, creating long-term impact.
+
+
+================================================================================
+END OF FORM ANSWERS
+================================================================================
+
+Instructions:
+1. Open the Google Form submission link
+2. Copy each answer from the sections above
+3. Paste into the corresponding form field
+4. For SDGs question, select the three checkboxes mentioned
+5. Submit the form
+
+Project Website: Open index.html in browser to view the complete project
+Documentation: See README.md and PROJECT_REPORT.md for detailed information
